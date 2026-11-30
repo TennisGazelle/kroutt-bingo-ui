@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { serializeState, getStoredState, storeState, type GameMode } from '../../game';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { BingoBoard } from '../BingoBoard/BingoBoard';
 import { CardScanner } from '../CardScanner/CardScanner';
@@ -22,9 +23,10 @@ const theme = createTheme({
 });
 
 export default function App() {
-  const [calledNumbers, setCalledNumbers] = useState<Set<number>>(new Set());
+  const storedState = getStoredState();
+  const [calledNumbers, setCalledNumbers] = useState<Set<number>>(new Set(storedState.selected));
   const [lastNumber, setLastNumber] = useState<number | null>(null);
-  const [gameMode, setGameMode] = useState('line');
+  const [gameMode, setGameMode] = useState<GameMode>(storedState.mode);
   const [scannerOpen, setScannerOpen] = useState(false);
 
   const handleScanComplete = (grid: number[][]) => {
@@ -45,12 +47,20 @@ export default function App() {
       setLastNumber(number);
     }
     setCalledNumbers(next);
+    storeState({ selected: [...next].sort((a, b) => a - b), mode: gameMode });
+  };
+
+  const handleModeChange = (mode: string) => {
+    const nextMode = mode as GameMode;
+    setGameMode(nextMode);
+    storeState({ selected: [...calledNumbers].sort((a, b) => a - b), mode: nextMode });
   };
 
   const handleReset = () => {
     if (window.confirm('Clear the board?')) {
       setCalledNumbers(new Set());
       setLastNumber(null);
+      storeState({ selected: [], mode: gameMode });
     }
   };
 
@@ -71,8 +81,11 @@ export default function App() {
           <BingoBoard called={calledNumbers} latest={lastNumber} toggle={handleToggleNumber} />
           <div className="detail-grid">
             <LastCalled number={lastNumber} />
-            <JoinInfo openScanner={() => setScannerOpen(true)} />
-            <GameControls mode={gameMode} selectMode={setGameMode} reset={handleReset} />
+            <JoinInfo
+              openScanner={() => setScannerOpen(true)}
+              qrValue={`${window.location.origin}/scan/?${serializeState({ selected: [...calledNumbers].sort((a, b) => a - b), mode: gameMode })}`}
+            />
+            <GameControls mode={gameMode} selectMode={handleModeChange} reset={handleReset} />
           </div>
         </main>
       </div>

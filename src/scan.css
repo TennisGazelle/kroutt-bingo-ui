@@ -1,0 +1,50 @@
+.scan-page {
+  box-sizing: border-box;
+  max-width: 30rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.scan-page h1 { margin: 0; }
+.scan-intro { color: var(--muted); }
+
+.scan-summary,
+.scan-result {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--base);
+  box-shadow: var(--raised);
+}
+
+.scan-summary {
+  display: grid;
+  gap: .35rem;
+}
+.scan-result.won { border: 2px solid var(--pink); }
+
+.detected-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: .25rem;
+  margin: 1rem 0;
+}
+
+.detected-grid span {
+  padding: .65rem .1rem;
+  border-radius: .35rem;
+  background: var(--deep);
+  font-size: .8rem;
+}
+
+.scan-page button {
+  padding: .7rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pink);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}

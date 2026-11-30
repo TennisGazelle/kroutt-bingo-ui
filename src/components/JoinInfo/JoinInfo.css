@@ -26,9 +26,10 @@
 
 .join-well {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 22px;
+  gap: 10px;
   width: min(100%, 390px);
   min-height: 112px;
   padding: 18px;
@@ -36,7 +37,15 @@
   box-shadow: var(--recessed);
   font-size: clamp(14px, 1.22vw, 19px);
   font-weight: 700;
-  text-align: left;
+  text-align: center;
+}
+
+.join-well small {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 400;
 }
 
 .qr-mark {

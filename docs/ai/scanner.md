@@ -5,6 +5,7 @@ Back to [hub](README.md).
 ## File map
 
 - [CardScanner.tsx](../../src/components/CardScanner/CardScanner.tsx): MUI `Dialog` with a camera-capable file input (`accept="image/*"`, `capture="environment"`), runs Tesseract OCR, parses a 5×5 grid.
+- [scan.tsx](../../src/scan.tsx): Mobile scan entry point; evaluates the detected card against the QR snapshot.
 - [CardScanner.css](../../src/components/CardScanner/CardScanner.css): dialog styles.
 - [CardScanner.test.tsx](../../src/components/CardScanner/CardScanner.test.tsx): checks the dialog renders when open.
 - Opened from [JoinInfo.tsx](../../src/components/JoinInfo/JoinInfo.tsx) through the `openScanner` prop; wired in [App.tsx](../../src/components/App/App.tsx).

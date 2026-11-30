@@ -10,7 +10,8 @@ Back to [hub](README.md). Verified against the working tree on branch `docs/agen
 | [BingoBoard.tsx](../../src/components/BingoBoard/BingoBoard.tsx) | 75-number grid (5 rows × 15), toggles numbers via `toggle` prop | Changing the grid or number tile labels (tests match `"B 1, not called"` style labels) |
 | [LastCalled.tsx](../../src/components/LastCalled/LastCalled.tsx) | Shows the latest call as letter + number | Changing the last-call display |
 | [GameControls.tsx](../../src/components/GameControls/GameControls.tsx) | Win-pattern select, pattern preview, reset button; holds the `PATTERNS` table | Adding a win pattern: add it to `PATTERNS` and to the `MenuItem` list |
-| [JoinInfo.tsx](../../src/components/JoinInfo/JoinInfo.tsx) | Join copy, QR placeholder, "Mobile Scan (Beta)" button | Changing join text or the scan entry point |
+| [JoinInfo.tsx](../../src/components/JoinInfo/JoinInfo.tsx) | Join copy, live QR code, "Mobile Scan (Beta)" button | Changing join text or the scan entry point |
+| [game.ts](../../src/game.ts) | Shared snapshot serialization, persistence, and win evaluation | Changing QR state or win checking |
 | [global.css](../../src/styles/global.css) | CSS variables (`--base`, `--pink`, shadows) and body defaults | Changing palette or shared surface shadows |
 | [index.tsx](../../src/index.tsx) | Entry: mounts `App` in StrictMode, imports global CSS | Rarely |
 
