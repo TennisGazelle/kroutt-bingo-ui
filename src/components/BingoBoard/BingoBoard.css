@@ -1,0 +1,115 @@
+.board-panel {
+  padding: clamp(20px, 3.1vw, 45px);
+}
+
+.board-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.board-heading h2 {
+  margin: 0;
+  font: inherit;
+}
+
+.board-heading span {
+  font-size: 0.78em;
+  white-space: nowrap;
+}
+
+.board-rows {
+  display: grid;
+  gap: clamp(8px, 0.92vw, 15px);
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: 1.12fr repeat(15, minmax(0, 1fr));
+  gap: clamp(7px, 0.95vw, 15px);
+  align-items: stretch;
+}
+
+.letter-tile,
+.number-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: clamp(8px, 1vw, 16px);
+  font-variant-numeric: tabular-nums;
+}
+
+.letter-tile {
+  color: #ff71bb;
+  background: var(--base);
+  box-shadow: var(--raised);
+  font-size: clamp(17px, 2.4vw, 39px);
+  font-weight: 900;
+  text-shadow: 0 2px 9px rgb(245 43 151 / 24%);
+}
+
+.number-tile {
+  cursor: pointer;
+  color: var(--text);
+  background: var(--base);
+  box-shadow: -3px -3px 10px rgb(117 83 139 / 24%), 8px 9px 16px rgb(15 9 27 / 68%);
+  font-size: clamp(12px, 1.6vw, 25px);
+  font-weight: 800;
+  transition: box-shadow 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.number-tile:hover:not(.is-called) {
+  transform: translateY(-2px);
+  box-shadow: -4px -4px 12px rgb(117 83 139 / 30%), 10px 11px 18px rgb(15 9 27 / 73%);
+}
+
+.number-tile:active {
+  transform: translateY(1px);
+}
+
+.number-tile.is-called {
+  color: #fff3fa;
+  background: #bf287f;
+  box-shadow: var(--recessed), 0 0 12px rgb(245 43 151 / 20%);
+}
+
+.number-tile.is-latest {
+  background: var(--pink);
+  box-shadow: var(--recessed), 0 0 22px rgb(245 43 151 / 36%);
+}
+
+.number-tile:focus-visible,
+.scan-button:focus-visible,
+.reset-button:focus-visible {
+  outline: 3px solid #f7cae7;
+  outline-offset: 4px;
+}
+
+@media (width <= 1050px) {
+  .board-panel {
+    padding: 20px;
+  }
+}
+
+@media (width <= 760px) {
+  .board-panel {
+    overflow-x: auto;
+  }
+
+  .board-rows {
+    min-width: 630px;
+  }
+
+  .number-tile {
+    font-size: 14px;
+  }
+
+  .letter-tile {
+    font-size: 23px;
+  }
+}

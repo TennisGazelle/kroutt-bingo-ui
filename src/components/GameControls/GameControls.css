@@ -1,0 +1,82 @@
+.controls-panel {
+  gap: 18px;
+}
+
+.controls-panel .pattern-select {
+  margin-top: 9px;
+}
+
+.pattern-select .MuiOutlinedInput-root {
+  border-radius: 16px;
+  background: var(--base);
+  box-shadow: var(--recessed);
+}
+
+.pattern-select .MuiOutlinedInput-notchedOutline {
+  border: 0;
+}
+
+.pattern-select .MuiInputLabel-root {
+  color: var(--muted);
+}
+
+.pattern-select .MuiSelect-select {
+  font-weight: 800;
+}
+
+.pattern-well {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 145px;
+  padding: 14px 22px;
+  border-radius: 24px;
+  background: var(--base);
+  box-shadow: var(--recessed);
+}
+
+.pattern-title {
+  color: #ff71bb;
+  font-size: clamp(12px, 1.15vw, 18px);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pattern-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  width: min(148px, 100%);
+  aspect-ratio: 1;
+}
+
+.pattern-cell {
+  border-radius: 5px;
+  background: #64516f;
+  box-shadow: inset 1px 1px 3px rgb(16 9 26 / 60%);
+}
+
+.pattern-cell.is-active {
+  background: var(--pink);
+  box-shadow: inset 2px 2px 4px rgb(66 6 35 / 52%), 0 0 7px rgb(245 43 151 / 32%);
+}
+
+.reset-button {
+  border: 1px solid #ef4c9e;
+  border-radius: 15px;
+  padding: 10px 12px;
+  color: #ff89c3;
+  background: var(--base);
+  box-shadow: var(--raised);
+  font-weight: 900;
+  letter-spacing: 0.07em;
+}
+
+.reset-button:hover {
+  border-color: #ff89c3;
+  background: #493048;
+}

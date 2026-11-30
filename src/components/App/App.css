@@ -1,0 +1,134 @@
+.bingo-app {
+  min-height: 100vh;
+  padding: clamp(16px, 2.1vw, 38px);
+  background: radial-gradient(ellipse at 5% 0%, #433051 0, var(--base) 48%, #291e37 100%);
+}
+
+.dashboard {
+  display: grid;
+  gap: clamp(18px, 2vw, 32px);
+  max-width: 1700px;
+  margin: 0 auto;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 0 6px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: clamp(25px, 2.45vw, 40px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.brand-subtitle {
+  color: var(--muted);
+  font-size: clamp(18px, 1.65vw, 27px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.game-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #d5afe9;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 13px rgb(245 43 151 / 65%);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 0.93fr 1.14fr 1fr;
+  gap: clamp(18px, 2vw, 32px);
+  align-items: stretch;
+}
+
+.detail-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(305px, 27vw, 410px);
+  padding: clamp(20px, 2.5vw, 38px);
+}
+
+@media (width <= 1050px) {
+  .bingo-app {
+    padding: 20px;
+  }
+
+  .detail-grid {
+    gap: 16px;
+  }
+
+  .detail-panel {
+    padding: 20px;
+  }
+}
+
+@media (width <= 760px) {
+  .app-header {
+    flex-wrap: wrap;
+  }
+
+  .game-status {
+    font-size: 12px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .controls-panel {
+    grid-column: 1 / -1;
+  }
+
+  .detail-panel {
+    min-height: 260px;
+  }
+}
+
+@media (width <= 500px) {
+  .app-header {
+    gap: 12px;
+  }
+
+  .brand {
+    gap: 12px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .controls-panel {
+    grid-column: auto;
+  }
+
+  .detail-panel {
+    min-height: 265px;
+  }
+}

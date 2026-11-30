@@ -1,0 +1,75 @@
+.join-panel {
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: center;
+}
+
+.join-copy h2 {
+  margin: 0 0 9px;
+  font-size: clamp(25px, 2.5vw, 38px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.join-copy p {
+  margin: 0 0 7px;
+  color: #ead7f4;
+  font-size: clamp(14px, 1.25vw, 19px);
+}
+
+.join-copy .join-hint {
+  color: var(--muted);
+  font-size: clamp(12px, 1.08vw, 16px);
+}
+
+.join-well {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  width: min(100%, 390px);
+  min-height: 112px;
+  padding: 18px;
+  border-radius: 24px;
+  box-shadow: var(--recessed);
+  font-size: clamp(14px, 1.22vw, 19px);
+  font-weight: 700;
+  text-align: left;
+}
+
+.qr-mark {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+  width: 65px;
+  height: 65px;
+  padding: 5px;
+}
+
+.qr-mark i {
+  position: relative;
+  border: 5px solid #d6b5e6;
+  border-radius: 6px;
+}
+
+.qr-mark i::after {
+  position: absolute;
+  inset: 4px;
+  border-radius: 2px;
+  background: #d6b5e6;
+  content: '';
+}
+
+.qr-mark i:last-child {
+  border-style: dashed;
+}
+
+.join-panel .scan-button {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: none;
+}
