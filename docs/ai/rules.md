@@ -8,4 +8,5 @@ Back to [hub](README.md).
 - **Tests:** colocated `*.test.tsx` next to each component. Add or update a test with each behavior change.
 - **No assumptions:** verify facts against code or official docs before stating them. When a decision is ambiguous, ask the user instead of guessing.
 - **Model policy:** plan and review on a high-capability model; execute an approved plan on a lower-capacity model at moderate reasoning effort.
+- **No git changes without approval:** do not commit, create or switch branches, rebase, merge, stash, or change submodules unless the user explicitly asks in that message. Leave changes uncommitted in the working tree and summarize them at the end of the turn. The user reviews and approves every commit.
 - **Docs in the same change:** update the spoke that describes code you change, in the same PR.
