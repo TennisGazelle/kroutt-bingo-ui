@@ -1,5 +1,6 @@
 import React from 'react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
+import { vi } from 'vitest';
 import App from './App';
 
 test('renders all 75 bingo numbers and the host dashboard', () => {
@@ -24,7 +25,7 @@ test('toggles numbers without changing the original latest-call semantics', () =
 });
 
 test('reset confirmation still gates clearing the board', () => {
-  const confirm = jest.spyOn(window, 'confirm').mockReturnValue(false);
+  const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
   render(<App />);
   fireEvent.click(screen.getByRole('button', { name: 'B 1, not called' }));
   fireEvent.click(screen.getByRole('button', { name: 'Reset board' }));

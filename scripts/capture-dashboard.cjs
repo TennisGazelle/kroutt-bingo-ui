@@ -1,5 +1,5 @@
 // Captures the running React app, not an illustrative mockup.
-// Usage (after npm start): node scripts/capture-dashboard.cjs
+// Usage (after npm run dev): node scripts/capture-dashboard.cjs
 const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');

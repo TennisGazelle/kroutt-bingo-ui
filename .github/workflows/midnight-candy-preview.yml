@@ -24,16 +24,16 @@ jobs:
       - name: Install project dependencies
         run: npm ci
       - name: Run tests
-        run: CI=true npm test -- --watch=false --runInBand
+        run: npm test
       - name: Build production app
         run: npm run build
       - name: Install screenshot browser
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Start React app
+      - name: Start Vite app
         run: |
-          BROWSER=none npm start > /tmp/kroutt-ui.log 2>&1 &
+          npm run dev -- --host 127.0.0.1 > /tmp/kroutt-ui.log 2>&1 &
           for i in $(seq 1 90); do
             if curl -fsS http://127.0.0.1:3000 > /dev/null; then exit 0; fi
             sleep 2
