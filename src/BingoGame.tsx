@@ -111,7 +111,12 @@ export const BingoGame: React.FC = () => {
         <button onClick={() => { setBoard(generateBoard()); setMarked(Array(5).fill(null).map((_, r) => Array(5).fill(null).map((_, c) => r === 2 && c === 2))); }}>New Game</button>
       </div>
 
-      {lastCall && <div className="last-call">Last Called: <strong>{lastCall}</strong></div>}
+      {lastCall && (
+        <div className="last-call">
+          Last Called:
+          <strong>{lastCall}</strong>
+        </div>
+      )}
 
       <div className="bingo-board">
         {['B', 'I', 'N', 'G', 'O'].map(letter => <div key={letter} className="header-cell">{letter}</div>)}
