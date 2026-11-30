@@ -26,3 +26,7 @@ In the repository settings, set Pages to use **GitHub Actions** and set the
 custom domain to `kroutt.com`. Enable HTTPS after DNS validation succeeds.
 At the domain registrar, point the apex domain at GitHub Pages and add a
 `www` CNAME pointing to the repository's GitHub Pages hostname.
+
+## Agent docs
+
+AI agents: start at [docs/ai/README.md](docs/ai/README.md).
